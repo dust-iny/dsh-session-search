@@ -1,5 +1,9 @@
 # dsh-session-search
 
+[English](README.en.md) | [简体中文](README.md)
+
+**GitHub:** [dust-iny/dsh-session-search](https://github.com/dust-iny/dsh-session-search) · [English README](https://github.com/dust-iny/dsh-session-search/blob/main/README.en.md)
+
 DeepSeek Harness 的**会话内查找**：在会话里按 `Ctrl+F` 打开一个可展开的查找栏，高亮全部命中，并**精确跳到那一处文字**——每一条结果都对应屏幕上真实渲染的一个文本片段，跳转就是把该片段居中并加亮，不存在“跳个大概”。
 
 它把 [dsh-session-find](https://github.com/fomalhaut1998/dsh-session-find) 与 [dsh-conversation-find](https://github.com/ACGNnsj/dsh-conversation-find) 两个插件的长处合在一起：

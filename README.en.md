@@ -1,5 +1,9 @@
 # dsh-session-search
 
+[English](README.en.md) | [简体中文](README.md)
+
+**GitHub:** [dust-iny/dsh-session-search](https://github.com/dust-iny/dsh-session-search) · [中文说明](https://github.com/dust-iny/dsh-session-search/blob/main/README.md)
+
 **Find text inside the current DeepSeek Harness conversation.** Press `Ctrl+F` to open an expandable find bar, highlight every match, and jump precisely to the matched text. Every result corresponds to a real rendered text range, which is centered and highlighted when selected.
 
 This plugin combines useful ideas from [dsh-session-find](https://github.com/fomalhaut1998/dsh-session-find) and [dsh-conversation-find](https://github.com/ACGNnsj/dsh-conversation-find):
