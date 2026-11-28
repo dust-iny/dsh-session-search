@@ -1111,9 +1111,9 @@ window.__ModuleLoader__.load({
 .dss-chip[data-role="toolCall"]{background:color-mix(in srgb,#ffb020 24%,transparent);color:var(--dsw-alias-label-primary,#e8eaed)}
 .dss-chip[data-role="toolResult"]{background:color-mix(in srgb,#ff8a5c 22%,transparent);color:var(--dsw-alias-label-primary,#e8eaed)}
 .dss-snip{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--dsw-alias-label-secondary,#9aa0a6)}
-.dss-mark{border-radius:2px;background:color-mix(in srgb,var(--dsw-alias-label-primary,#1f2328) 22%,transparent);color:inherit}
-::highlight(dsh-session-search-all){background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#1f2328) 15%,transparent);color:inherit}
-::highlight(dsh-session-search-current){background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#1f2328) 74%,transparent);color:var(--dsw-alias-bg-overlay,#232326)}
+.dss-mark{border-radius:2px;background:rgba(255,214,10,.42);color:inherit}
+::highlight(dsh-session-search-all){background-color:rgba(255,214,10,.42);color:inherit}
+::highlight(dsh-session-search-current){background-color:rgba(255,184,0,.78);color:#1f2328}
 `
 
     // ------------------------------------------------------------ component --
