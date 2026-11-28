@@ -1,0 +1,5 @@
+# dsh-session-search bundle layer.
+# One inert Host row; every visible piece is registered by the Client half.
+- insert:
+    - id: session-search
+      name: 'dsh-session-search'

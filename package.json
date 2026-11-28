@@ -1,0 +1,48 @@
+{
+  "name": "dsh-session-search",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ctrl+F find inside the current DSH session: an expandable bar, visited highlights, result list and exact scroll-to-hit.",
+  "meta": {
+    "title": "会话内查找",
+    "description": "Ctrl+F 打开可展开的查找栏：高亮全部命中、按来源与轮次列出结果，并精准滚动到对应位置"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "find",
+    "search",
+    "ctrl-f",
+    "conversation"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

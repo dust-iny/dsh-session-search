@@ -1,0 +1,4 @@
+{
+  "title": "Find in session",
+  "description": "Ctrl+F opens an expandable find bar: highlights every hit, lists results by source and turn, and scrolls exactly to the match"
+}
