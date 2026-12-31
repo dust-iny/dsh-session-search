@@ -302,7 +302,15 @@ const hitRows = withResults.filter((node) => node.props.className === 'dss-hit')
 const groups = withResults.filter((node) => node.props.className === 'dss-group')
 const counter = withResults.find((node) => node.props.className === 'dss-count')
 
-// click the second hit → goTo → reveal → paintCurrent → centerOn → flash
+if (String(counter.children) !== '2/2' || !rows[1].scrolled) {
+  throw new Error('a fresh search should land on the last hit before any click')
+}
+// Stepping forward from the last hit wraps to the first, and back again.
+input.props.onKeyDown({ key: 'Enter', preventDefault() {} })
+if (String(walk(draw(), []).find((node) => node.props.className === 'dss-count').children) !== '1/2') {
+  throw new Error('Enter should wrap from the last hit to the first')
+}
+// Click the second hit to return to it.
 const scrollerBefore = scroller.scrollTop
 hitRows[1].props.onClick()
 await new Promise((resolve) => setTimeout(resolve, 400))
@@ -321,7 +329,7 @@ console.log('internal errors captured:', errors.map((error) => String(error && e
 if (errors.length) process.exit(1)
 if (hitRows.length !== 2) process.exit(1)
 if (groups.length !== 1) process.exit(1)
-if (String(counter && (counter.children ?? counter.props.children)) !== '1/2') process.exit(1)
+if (String(counterAfter.children) !== '2/2') process.exit(1)
 if (Math.round(scroller.scrollTop) === 0) process.exit(1)
 if (!highlights.has('dsh-session-search-current')) process.exit(1)
 
@@ -346,6 +354,28 @@ if (String(jumped && (jumped.children ?? jumped.props.children)) !== '1/2') {
   console.error('typing a result number did not jump')
   process.exit(1)
 }
+
+// A passive rescan preserves a manual selection; changing the query, even
+// with the same match offsets, starts a new search at the end.
+async function expectCount(expected) {
+  draw()
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  const count = walk(draw(), []).find((node) => node.props.className === 'dss-count')
+  if (String(count.children) !== expected) throw new Error(`expected ${expected}, got ${count.children}`)
+}
+rows[0].scrolled = rows[1].scrolled = false
+chatState.order = [...chatState.order]
+await expectCount('1/2')
+if (rows[0].scrolled || rows[1].scrolled) throw new Error('a passive rescan must not scroll')
+input.props.onChange({ target: { value: 'dsh-' } })
+await expectCount('2/2')
+if (!rows[1].scrolled) throw new Error('refining a query did not reveal the last hit')
+input.props.onKeyDown({ key: 'ArrowUp', preventDefault() {} })
+await expectCount('1/2')
+toggle.props.onClick()
+draw()
+toggle.props.onClick()
+await expectCount('2/2')
 
 // ---- scenario 2: one node split into reasoning/response rows + a repeated word
 stores.set('n4', {
@@ -377,6 +407,11 @@ if (alphaHits.length !== 5) {
   console.error('expected 5 alpha occurrences (2 reasoning + 3 response)')
   process.exit(1)
 }
+const defaultRange = highlights.get('dsh-session-search-current')?.ranges[0]
+if (String(alphaCounter.children) !== '5/5' || !responseRow.scrolled || defaultRange?.start !== 12) {
+  throw new Error('expected 5/5 with the third occurrence in the response highlighted and revealed')
+}
+responseRow.scrolled = false
 
 // the 1st occurrence lives in the reasoning part → its own row, offset 0
 alphaHits[0].props.onClick()

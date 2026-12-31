@@ -1397,6 +1397,12 @@ window.__ModuleLoader__.load({
       }, [sessionId, open])
 
       // ---- search ----------------------------------------------------------
+      // Only a new search should move the transcript. Passive rescans must not
+      // pull the user back to the last hit while they navigate or scroll up.
+      useEffect(() => {
+        hitsQueryRef.current = ''
+      }, [open, sessionId, query.trim(), roles, matchCase, regex])
+
       useEffect(() => {
         if (!open) return undefined
         const trimmed = query.trim()
@@ -1411,24 +1417,27 @@ window.__ModuleLoader__.load({
         const id = window.setTimeout(() => {
           const options = { matchCase: matchCase, regex: regex }
           const items = domSearch(trimmed, options, roles)
-          hitsQueryRef.current = trimmed
+          const initial = hitsQueryRef.current !== trimmed
+          const previous = hitsRef.current[activeRef.current]
           setBadPattern('')
-          const previousKey = hitsRef.current[activeRef.current] ? hitsRef.current[activeRef.current].key : null
-          const previousAt = hitsRef.current[activeRef.current] ? hitsRef.current[activeRef.current].at : -1
+          hitsRef.current = items
           setHits(items)
           setOutside(0)
           setTruncated(items.length >= MAX_RESULTS)
-          let found = -1
-          if (previousKey !== null) {
-            found = items.findIndex((item) => item.key === previousKey && item.at === previousAt)
-            if (found < 0) found = items.findIndex((item) => item.key === previousKey)
+          if (initial && items.length) {
+            hitsQueryRef.current = trimmed
+            goToRef.current(items.length - 1)
+            return
           }
-          const next = found >= 0 ? found : 0
+          const found = previous ? items.findIndex((item) =>
+            item.key === previous.key && item.part === previous.part && item.at === previous.at
+          ) : -1
+          const next = found >= 0 ? found : Math.max(0, items.length - 1)
           activeRef.current = next
           setActive(next)
         }, 140)
         return () => window.clearTimeout(id)
-      }, [open, query, order, nodes, roles, matchCase, regex, revision])
+      }, [open, sessionId, query, order, nodes, roles, matchCase, regex, revision])
 
       // ---- remember the query ---------------------------------------------
       useEffect(() => {
@@ -1537,7 +1546,7 @@ window.__ModuleLoader__.load({
         const bottom = top + row.offsetHeight
         if (top < list.scrollTop) list.scrollTop = Math.max(0, top - 28)
         else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + 6
-      }, [active, hits])
+      }, [open, expanded, active, hits])
 
       useEffect(() => () => clearHighlight(), [])
 
